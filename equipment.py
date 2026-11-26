@@ -9,6 +9,13 @@ class Equipment:
     def __str__(self):
         return f"Equipment Name: {self.name}, Type: {self.type}, EQuipment ID: {self.equipment_id}, Status: {self.status}, Condition: {self.condition}"
 
+    def display_info(self):
+        print(f"Equipment Name: {self.name}")
+        print(f"Type: {self.type}")
+        print(f"Equipment ID: {self.equipment_id}")
+        print(f"Status: {self.status}")
+        print(f"Condition: {self.condition}")
+
 
 class Laptop(Equipment):
     def __init__(self, name, type, equipment_id, status, condition, RAM_size, storage_size):
@@ -18,3 +25,134 @@ class Laptop(Equipment):
 
     def __str__(self):
         return f"{super().__str__()}, RAM: {self.RAM_size}, Storage: {self.storage_size}"
+
+    def display_info(self):
+        super().display_info()
+        print(f"RAM: {self.RAM_size}")
+        print(f"Storage: {self.storage_size}")
+
+class ArduinoKit(Equipment):
+    def __init__(self, name, type, equipment_id, status, condition, board_type):
+        super().__init__(name, type, equipment_id, status, condition)
+        self.board_type = board_type
+
+    def __str__(self):
+        return f"{super().__str__()}, Board Type: {self.board_type}"
+
+    def display_info(self):
+        super().display_info()
+        print(f"Board Type: {self.board_type}")
+
+class ScientificCalculator(Equipment):
+    def __init__(self, name, type, equipment_id, status, condition, Calculator_model):
+        super().__init__(name, type, equipment_id, status, condition)
+        self.Calculator_model = Calculator_model
+
+    def __str__(self):
+        return f"{super().__str__()}, Calculator Model: {self.Calculator_model}"
+
+    def display_info(self):
+        super().display_info()
+        print(f"Calculator Model: {self.Calculator_model}")
+        
+class VoiceRecorder(Equipment):
+    def __init__(self, name, type, equipment_id, status, condition, Storage_capacity):
+        super().__init__(name, type, equipment_id, status, condition)
+        self.Storage_capacity = Storage_capacity
+
+    def __str__(self):
+        return f"{super().__str__()}, Storage Capacity: {self.Storage_capacity}"
+
+    def display_info(self):
+        super().display_info()
+        print(f"Storage Capacity: {self.Storage_capacity}")
+
+class Tablet(Equipment):
+    def __init__(self, name, type, equipment_id, status, condition, storage_capacity, brand):
+        super().__init__(name, type, equipment_id, status, condition)
+        self.storage_capacity = storage_capacity
+        self.brand = brand
+
+    def __str__(self):
+        return f"{super().__str__()}, Storage Capacity: {self.storage_capacity}, Brand: {self.brand}"
+
+    def display_info(self):
+        super().display_info()
+        print(f"Storage Capacity: {self.storage_capacity}")
+        print(f"Brand: {self.brand}")
+
+class Webcam(Equipment):
+    def __init__(self, name, type, equipment_id, status, condition, resolution):
+        super().__init__(name, type, equipment_id, status, condition)
+        self.resolution = resolution
+
+    def __str__(self):
+        return f"{super().__str__()}, Resolution: {self.resolution}"
+
+    def display_info(self):
+        super().display_info()
+        print(f"Resolution")
+
+class PortableProjector(Equipment):
+    def __init__(self, name, type, equipment_id, status, condition, lumens, connectivity):
+        super().__init__(name, type, equipment_id, status, condition)
+        self.lumens = lumens
+        self.connectivity = connectivity
+
+    def __str__(self):
+        return f"{super().__str__()}, Lumens: {self.lumens}, Connectivity: {self.connectivity}"
+
+    def display_info(self):
+        super().display_info()
+        print(f"Lumens: {self.lumens}")
+        print(f"Connectivity: {self.connectivity}")
+
+class USBDrive(Equipment):
+    def __init__(self, name, type, equipment_id, status, condition, storage_capacity):
+        super().__init__(name, type, equipment_id, status, condition)
+        self.storage_capacity = storage_capacity
+
+    def __str__(self):
+        return f"{super().__str__()}, Storage Capacity: {self.storage_capacity}"
+
+    def display_info(self):
+        super().display_info()
+        print(f"Storage Capacity: {self.storage_capacity}")
+
+class Microphone(Equipment):
+    def __init__(self, name, type, equipment_id, status, condition, microphone_type):
+        super().__init__(name, type, equipment_id, status, condition)
+        self.microphone_type = microphone_type
+
+    def __str__(self):
+        return f"{super().__str__()}, Microphone Type: {self.microphone_type}"
+
+    def display_info(self):
+        super().display_info()
+        print(f"Microphone Type: {self.microphone_type}")
+
+class Mouse(Equipment):
+    def __init__(self, name, type, equipment_id, status, condition, connection_type):
+        super().__init__(name, type, equipment_id, status, condition)
+        self.connection_type = connection_type
+
+    def __str__(self):
+        return f"{super().__str__()}, Connection Type: {self.connection_type}"
+
+    def display_info(self):
+        super().display_info()
+        print(f"Connection Type: {self.connection_type}")
+
+class LaptopCharger(Equipment):
+    def __init__(self, name, type, equipment_id, status, condition, wattage, brand):
+        super().__init__(name, type, equipment_id, status, condition)
+        self.wattage = wattage
+        self.brand = brand
+
+    def __str__(self):
+        return f"{super().__str__()}, Wattage: {self.wattage}, Brand: {self.brand}"
+
+    def display_info(self):
+        super().display_info()
+        print(f"Wattage: {self.wattage}")
+        print(f"Brand: {self.brand}")
