@@ -1,3 +1,5 @@
+from datetime import datetime
+
 class Equipment:
     def __init__(self, name, type, equipment_id, status, condition):
         self.name = name
@@ -5,6 +7,8 @@ class Equipment:
         self.equipment_id = equipment_id
         self.status = status
         self.condition = condition
+        self.borrower = None
+        self.borrow_date = None
 
     def __str__(self):
         return f"Equipment Name: {self.name}, Type: {self.type}, EQuipment ID: {self.equipment_id}, Status: {self.status}, Condition: {self.condition}"
@@ -16,11 +20,30 @@ class Equipment:
         print(f"Status: {self.status}")
         print(f"Condition: {self.condition}")
 
+    def borrow_equipment(self, borrower):
+        if self.status == "Available" and self.condition == "Good":
+            self.status = "Borrowed"
+            self.borrower = borrower
+            self.borrow_date = datetime.now()
+            print("Equipment successfully borrowed!")
+
+        else:
+            print("Equipment cannot be borrowed.")
+
+    def return_equipment(self):
+        print("Current status:", self.status)
+        
+        if self.status == "Borrowed":
+            self.status = "Available"
+            print("Equipment successfully returned!")
+
+        else:
+            print("This equipment was not borrowed.")
 
 class Laptop(Equipment):
     def __init__(self, name, type, equipment_id, status, condition, RAM_size, storage_size):
         super().__init__(name, type, equipment_id, status, condition)
-        self.RAM_size = RAM_size
+        self.RAM_size = RAM_size 
         self.storage_size = storage_size
 
     def __str__(self):
