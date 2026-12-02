@@ -9,6 +9,7 @@ class Equipment:
         self.condition = condition
         self.borrower = None
         self.borrow_date = None
+        self.return_date = None
 
     def __str__(self):
         return f"Equipment Name: {self.name}, Type: {self.type}, EQuipment ID: {self.equipment_id}, Status: {self.status}, Condition: {self.condition}"
@@ -21,20 +22,23 @@ class Equipment:
         print(f"Condition: {self.condition}")
 
     def borrow_equipment(self, borrower):
-        if self.status == "Available" and self.condition == "Good":
+        if self.status == "Available" and self.condition == "Good" or self.condition == "Fair":
             self.status = "Borrowed"
             self.borrower = borrower
             self.borrow_date = datetime.now()
             print("Equipment successfully borrowed!")
+            return True
 
         else:
             print("Equipment cannot be borrowed.")
+            return False
 
     def return_equipment(self):
         print("Current status:", self.status)
-        
+
         if self.status == "Borrowed":
             self.status = "Available"
+            self.return_date = datetime.now()
             print("Equipment successfully returned!")
 
         else:
@@ -179,3 +183,4 @@ class LaptopCharger(Equipment):
         super().display_info()
         print(f"Wattage: {self.wattage}")
         print(f"Brand: {self.brand}")
+
