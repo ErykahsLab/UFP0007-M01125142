@@ -182,6 +182,8 @@ equipment_list.append(equipment28)
 equipment_list.append(equipment29)
 equipment_list.append(equipment30)
 
+borrower_records = {}
+
 print("Number of equipment:", len(equipment_list)) #counts the number of equipment
 
 
@@ -213,9 +215,10 @@ while True:
 
     elif choice == "3":
         equipment_id = input("Enter equipment ID of device to be borrowed: ")
+        borrower_name = input("Enter name of borrower: ")
         for equipment in equipment_list:
             if equipment.equipment_id == equipment_id:
-                equipment.borrow_equipment("ERY")
+                success = equipment.borrow_equipment(borrower_name)
                 print(equipment.name)
                 print(equipment.equipment_id)
                 print(equipment.status)
