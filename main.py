@@ -151,7 +151,7 @@ equipment30.display_info()
 equipment30.display_info()
 
 equipment_list = []
-equipment_list.append(equipment1)
+equipment_list.append(equipment1)#append adds the items to the list
 equipment_list.append(equipment2)
 equipment_list.append(equipment3)
 equipment_list.append(equipment4)
@@ -188,12 +188,13 @@ print("Number of equipment:", len(equipment_list)) #counts the number of equipme
 
 
 while True:
-    print("Lab Equipment Loans System")
+    print("Lab Equipment Loans System") #Tthe menu that will continue to run until the user exits
     print("1. View all the equipment")
     print("2. Search for equipment")
     print("3. Borrow equipment")
     print("4. Return equipment")
-    print("5. Exit")
+    print("5. Update equipment")
+    print("6. Exit")
 
     choice = input("Enter your decision: ")
 
@@ -244,6 +245,74 @@ while True:
             print("Equipment was not borrowed.")
 
     elif choice == "5":
+        equipment_id = input("Enter equipment ID of device to be updated: ")
+        for equipment in equipment_list:
+            if equipment.equipment_id == equipment_id:
+                print(equipment.name)
+                print(equipment.status)
+                print(equipment.condition)
+
+        while True:
+            print("Update options")
+            print("1. Change Status")
+            print("2. Change condition")
+            print("3. Both option 1 and 2")
+            print("4. Back to Main Menu")
+
+            choice = input("Enter your decision: ")
+
+            if choice == "1":
+                updated_status = input("Enter new status: ")
+                equipment.status = updated_status 
+                for equipment in equipment_list:
+                    print("Equipment successfully updated!")
+                    print(f"Updated status:  {equipment.status}")
+                    print(equipment.name)
+                    print(equipment.equipment_id)
+                    break
+
+                else:
+                    print("Update unsuccessful")
+                    break
+
+            elif choice == "2":
+                updated_condition = input("Enter new conditon: ")
+                equipment.condition = updated_condition 
+                for equipment in equipment_list:
+                    print("Equipment successfully updated!")
+                    print(f"Updated condition:  {equipment.condition}")
+                    print(equipment.name)
+                    print(equipment.equipment_id)
+                    break
+            
+                else:
+                    print("Update unsuccessful")
+                    break
+
+            elif choice == "3":
+                updated_condition = input("Enter new conditon: ")
+                equipment.condition = updated_condition
+                updated_status = input("Enter new status: ")
+                equipment.status = updated_status
+                for equipment in equipment_list:
+                    print("Equipment successfully updated!")
+                    print(f"Updated condition:  {equipment.condition}")
+                    print(f"Updated status:  {equipment.status}")
+                    print(equipment.name)
+                    print(equipment.equipment_id)
+                    break
+
+                else:
+                    print("Update unsuccessful")
+                    break
+
+            elif choice == "4":
+                print("Returning to Main Menu")
+                break
+
+
+
+    elif choice == "6":
         print("Thank you for using the LEL System!, See you next time!")
         break #break stops the loop
         

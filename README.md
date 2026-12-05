@@ -6,30 +6,35 @@ are all demonstrated in the program, to manage borrowing and returning activitie
 in University there are some people/students less fortunate than others or the may have barely working or damaged computers. so this
 python-based system was inspired by that.
 
-Features
+# Features
 -Borrow Electronic devices
 -Returning Electronic devices
 -Chceking Device Statuses and conditions
 -Tracking borrowed items
 -Borrowng and returning date recording
 
-OOP concepts
+# OOP principles
 -inheritance
 -Encapsulation
 -Polymorphism
 -Method overriding
 
-Project Structure
-Lab Equipment Loans
-|__main.py
-|__equipment.py
-|__class_diagram.png
-|__README.md
-|__TESTPLAN.md
+# Files
+main.py: the menu. Start here.
+equipment.py: the three classes: Equipment and its children.
+equipment.csv: the saved equipment (made-up data).
+TESTPLAN.md: the test plan.
 
-Required Softwares:
+
+# Required Softwares:
 -Python 3.15
 -VS Code
 
-How to run:
-python main.py
+# How to run:
+1. Install Python 3. Only the standard library is used.
+2. Open a terminal in this folder.
+3. Type `python main.py` and press Enter.
+
+# Author
+Erykah Mapapa
+
