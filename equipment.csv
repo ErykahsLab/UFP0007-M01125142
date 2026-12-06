@@ -1,0 +1,30 @@
+Laptop,HP Laptop,Computer,LAP001,Borrowed,Good,16GB,512GB
+Laptop,Lenovo Laptop,Computer,LAP002,Borrowed,Good,16GB,512GB
+Arduino Kit,Arduino Kit,Electronics,ARD001,Available,Good,Arduino Uno
+Scientific Calculator,Scientific Calculator,Calculator,CALC001,Unavailable,Poor,Casio fx-991ZA
+Voice Recorder,Voice Recorder,Electronics,VREC001,Available,Good,8GB
+Laptop,HP Laptop,Computer,LAP003,Under maintenance,Poor,32GB,512GB
+Laptop,HP Laptop,Computer,LAP004,Available,Good,64GB,1TB
+Laptop,Lenovo Laptop,Computer,LAP005,Available,Good,16GB,512GB
+Arduino Kit,Arduino Kit,Electronics,ARD002,Available,Good,Arduino Nano
+Scientific Calculator,Scientific Calculator,Calculator,CALC002,Available,Fair,Casio fx-991EX
+Tablet,Samsung Tablet,Electronics,TAB001,Available,Fair,128GB,Samsung
+Tablet,Ipad,Electronics,TAB002,Borrowed,Good,128GB,Apple
+Laptop,Lenovo Laptop,Computer,LAP006,Borrowed,Fair,64GB,1TB
+Arduino Kit,Arduino Kit,Electronics,ARD003,Under maintenance,Good,Arduino Uno
+Scientific Calculator,Scientific Calculator,Calculator,CALC003,Borrowed,Good,Casio fx-991CW
+Webcam,Webcam,Electronics,WEBC001,Available,Good,1080p
+Portable Projector,Portable projector,Electronics,PROJ001,Undermaintenance,Poor,3000,HDMI
+USB Drive,USB drive,Electronics,USBD001,Borrowed,Fair,64GB
+Laptop Charger,Laptop charger,Electronics,LPC001,Available,Fair,65W,HP
+Microphone,Microphone,Electronics,MIC001,Available,Good,Dynamic
+Tablet,Lenovo Tablet,Electronics,TAB003,Available,Good,128GB,Lenovo
+Laptop,HP Laptop,Computer,LAP004,Borrowed,Good,16GB,512GB
+Scientific Calculator,Scientific Calculator,Calculator,CALC004,Unavailable,Poor,Casio fx-82MS
+Voice Recorder,Voice Recorder,Electronics,VREC001,Available,Good,8GB
+Laptop,HP Laptop,Computer,LAP003,Undermaintenance,Poor,16GB,512GB
+Mouse,Mouse,Electronics,MOUSE001,Available,Fair,Wireless
+Voice Recorder,Voice Recorder,Electronics,VREC002,Available,Good,6GB
+Arduino Kit,Arduino Kit,Electronics,ARD004,Borrowed,Good,Arduino Mega
+Tablet,Samsung Tablet,Electronics,TAB004,Available,Good,128GB,Samsung
+Mouse,Mouse,Electronics,MOUSE002,Available,Fair,Wire

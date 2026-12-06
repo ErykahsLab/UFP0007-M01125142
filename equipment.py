@@ -44,6 +44,9 @@ class Equipment:
         else:
             print("This equipment was not borrowed.")
 
+    def to_row(self):
+        return ["Equipment", self.name, self.type, self.equipment_id, self.status, self.condition]
+
 class Laptop(Equipment):
     def __init__(self, name, type, equipment_id, status, condition, RAM_size, storage_size):
         super().__init__(name, type, equipment_id, status, condition)
@@ -58,6 +61,10 @@ class Laptop(Equipment):
         print(f"RAM: {self.RAM_size}")
         print(f"Storage: {self.storage_size}")
 
+    def to_row(self):
+            return ["Laptop", self.name, self.type, self.equipment_id, self.status, self.condition, self.RAM_size, self.storage_size]
+    
+
 class ArduinoKit(Equipment):
     def __init__(self, name, type, equipment_id, status, condition, board_type):
         super().__init__(name, type, equipment_id, status, condition)
@@ -70,6 +77,10 @@ class ArduinoKit(Equipment):
         super().display_info()
         print(f"Board Type: {self.board_type}")
 
+    def to_row(self):
+            return ["Arduino Kit", self.name, self.type, self.equipment_id, self.status, self.condition, self.board_type]
+    
+
 class ScientificCalculator(Equipment):
     def __init__(self, name, type, equipment_id, status, condition, Calculator_model):
         super().__init__(name, type, equipment_id, status, condition)
@@ -81,6 +92,10 @@ class ScientificCalculator(Equipment):
     def display_info(self):
         super().display_info()
         print(f"Calculator Model: {self.Calculator_model}")
+
+    def to_row(self):
+            return ["Scientific Calculator", self.name, self.type, self.equipment_id, self.status, self.condition, self.Calculator_model]
+    
         
 class VoiceRecorder(Equipment):
     def __init__(self, name, type, equipment_id, status, condition, Storage_capacity):
@@ -93,6 +108,9 @@ class VoiceRecorder(Equipment):
     def display_info(self):
         super().display_info()
         print(f"Storage Capacity: {self.Storage_capacity}")
+    def to_row(self):
+            return ["Voice Recorder", self.name, self.type, self.equipment_id, self.status, self.condition, self.Storage_capacity]
+    
 
 class Tablet(Equipment):
     def __init__(self, name, type, equipment_id, status, condition, storage_capacity, brand):
@@ -108,6 +126,10 @@ class Tablet(Equipment):
         print(f"Storage Capacity: {self.storage_capacity}")
         print(f"Brand: {self.brand}")
 
+    def to_row(self):
+            return ["Tablet", self.name, self.type, self.equipment_id, self.status, self.condition, self.storage_capacity, self.brand]
+    
+
 class Webcam(Equipment):
     def __init__(self, name, type, equipment_id, status, condition, resolution):
         super().__init__(name, type, equipment_id, status, condition)
@@ -119,6 +141,10 @@ class Webcam(Equipment):
     def display_info(self):
         super().display_info()
         print(f"Resolution")
+
+    def to_row(self):
+            return ["Webcam", self.name, self.type, self.equipment_id, self.status, self.condition, self.resolution]
+    
 
 class PortableProjector(Equipment):
     def __init__(self, name, type, equipment_id, status, condition, lumens, connectivity):
@@ -134,6 +160,10 @@ class PortableProjector(Equipment):
         print(f"Lumens: {self.lumens}")
         print(f"Connectivity: {self.connectivity}")
 
+    def to_row(self):
+            return ["Portable Projector", self.name, self.type, self.equipment_id, self.status, self.condition, self.lumens, self.connectivity]
+    
+
 class USBDrive(Equipment):
     def __init__(self, name, type, equipment_id, status, condition, storage_capacity):
         super().__init__(name, type, equipment_id, status, condition)
@@ -145,6 +175,10 @@ class USBDrive(Equipment):
     def display_info(self):
         super().display_info()
         print(f"Storage Capacity: {self.storage_capacity}")
+
+    def to_row(self):
+            return ["USB Drive", self.name, self.type, self.equipment_id, self.status, self.condition, self.storage_capacity]
+    
 
 class Microphone(Equipment):
     def __init__(self, name, type, equipment_id, status, condition, microphone_type):
@@ -158,6 +192,10 @@ class Microphone(Equipment):
         super().display_info()
         print(f"Microphone Type: {self.microphone_type}")
 
+    def to_row(self):
+            return ["Microphone", self.name, self.type, self.equipment_id, self.status, self.condition, self.microphone_type]
+    
+
 class Mouse(Equipment):
     def __init__(self, name, type, equipment_id, status, condition, connection_type):
         super().__init__(name, type, equipment_id, status, condition)
@@ -169,6 +207,10 @@ class Mouse(Equipment):
     def display_info(self):
         super().display_info()
         print(f"Connection Type: {self.connection_type}")
+
+    def to_row(self):
+            return ["Mouse", self.name, self.type, self.equipment_id, self.status, self.condition, self.connection_type]
+    
 
 class LaptopCharger(Equipment):
     def __init__(self, name, type, equipment_id, status, condition, wattage, brand):
@@ -183,4 +225,8 @@ class LaptopCharger(Equipment):
         super().display_info()
         print(f"Wattage: {self.wattage}")
         print(f"Brand: {self.brand}")
+
+    def to_row(self):
+            return ["Laptop Charger", self.name, self.type, self.equipment_id, self.status, self.condition, self.wattage, self.brand]
+    
 

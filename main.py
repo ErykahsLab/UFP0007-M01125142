@@ -1,4 +1,60 @@
+import csv
 from equipment import Equipment, Laptop, ArduinoKit, ScientificCalculator, VoiceRecorder, Tablet, Webcam, PortableProjector, USBDrive, Microphone, Mouse, LaptopCharger
+
+FILENAME = "equipment.csv"
+
+
+def save_equipment(equipment_list, filename):
+    with open(filename, "w", newline="") as f:
+        writer = csv.writer(f)
+
+        for equipment in equipment_list:
+            writer.writerow(equipment.to_row())
+
+def make_equipment(row):
+    if row[0] == "Equipment":
+        return Equipment(row[1], row[2], row[3], row[4], row[5])
+    elif row[0] == "Laptop":
+        return Laptop(row[1], row[2], row[3], row[4], row[5], row[6], row[7])
+    elif row[0] == "Arduino Kit":
+        return ArduinoKit(row[1], row[2], row[3], row[4], row[5], row[6])
+    elif row[0] == "Scientific Calculator":
+        return ScientificCalculator(row[1], row[2], row[3], row[4], row[5], row[6])
+    elif row[0] == "Voice Recorder":
+        return VoiceRecorder(row[1], row[2], row[3], row[4], row[5], row[6])
+    elif row[0] == "Tablet":
+        return Tablet(row[1], row[2], row[3], row[4], row[5], row[6], row[7])
+    elif row[0] == "Webcam":
+        return Webcam(row[1], row[2], row[3], row[4], row[5], row[6])
+    elif row[0] == "Portable Projector":
+        return PortableProjector(row[1], row[2], row[3], row[4], row[5], row[6], row[7])
+    elif row[0] == "USB Drive":
+        return USBDrive(row[1], row[2], row[3], row[4], row[5], row[6])
+    elif row[0] == "Microphone":
+        return Microphone(row[1], row[2], row[3], row[4], row[5], row[6])
+    elif row[0] == "Mouse":
+        return Mouse(row[1], row[2], row[3], row[4], row[5], row[6])
+    elif row[0] == "Laptop Charger":
+        return LaptopCharger(row[1], row[2], row[3], row[4], row[5], row[6], row[7])
+    else:
+        raise ValueError("Unknown equipment type: " + row[0])
+
+def load_equipment(filename):
+    equipment_list = []
+
+    try:
+        with open(filename, "r", newline="") as f:
+            reader = csv.reader(f)
+
+            for row in reader:
+                equipment = make_equipment(row)
+                equipment_list.append(equipment)
+
+    except FileNotFoundError:
+        print("No saved equipment yet.")
+
+    return equipment_list
+
 equipment1 = Laptop("HP Laptop", "Computer", "LAP001", "Available", "Good", "16GB", "512GB")
 equipment1.display_info()
 #equipment1.borrow_equipment("Ery")
@@ -150,37 +206,8 @@ equipment30.display_info()
 #equipment30.return_equipment()
 equipment30.display_info()
 
-equipment_list = []
-equipment_list.append(equipment1)#append adds the items to the list
-equipment_list.append(equipment2)
-equipment_list.append(equipment3)
-equipment_list.append(equipment4)
-equipment_list.append(equipment5)
-equipment_list.append(equipment6)
-equipment_list.append(equipment7)
-equipment_list.append(equipment8)
-equipment_list.append(equipment9)
-equipment_list.append(equipment10)
-equipment_list.append(equipment11)
-equipment_list.append(equipment12)
-equipment_list.append(equipment13)
-equipment_list.append(equipment14)
-equipment_list.append(equipment15)
-equipment_list.append(equipment16)
-equipment_list.append(equipment17)
-equipment_list.append(equipment18)
-equipment_list.append(equipment19)
-equipment_list.append(equipment20)
-equipment_list.append(equipment21)
-equipment_list.append(equipment22)
-equipment_list.append(equipment23)
-equipment_list.append(equipment24)
-equipment_list.append(equipment25)
-equipment_list.append(equipment26)
-equipment_list.append(equipment27)
-equipment_list.append(equipment28)
-equipment_list.append(equipment29)
-equipment_list.append(equipment30)
+equipment_list = load_equipment(FILENAME)
+
 
 borrower_records = {}
 
@@ -263,10 +290,10 @@ while True:
 
             if choice == "1":
                 updated_status = input("Enter new status: ")
-                equipment.status = updated_status 
+                equipment.status == updated_status 
                 for equipment in equipment_list:
                     print("Equipment successfully updated!")
-                    print(f"Updated status:  {equipment.status}")
+                    print(f"Updated status:  {updated_status}")
                     print(equipment.name)
                     print(equipment.equipment_id)
                     break
@@ -277,10 +304,10 @@ while True:
 
             elif choice == "2":
                 updated_condition = input("Enter new conditon: ")
-                equipment.condition = updated_condition 
+                equipment.condition == updated_condition 
                 for equipment in equipment_list:
                     print("Equipment successfully updated!")
-                    print(f"Updated condition:  {equipment.condition}")
+                    print(f"Updated condition:  {updated_condition}")
                     print(equipment.name)
                     print(equipment.equipment_id)
                     break
@@ -288,16 +315,17 @@ while True:
                 else:
                     print("Update unsuccessful")
                     break
+                    
 
             elif choice == "3":
                 updated_condition = input("Enter new conditon: ")
                 equipment.condition = updated_condition
                 updated_status = input("Enter new status: ")
                 equipment.status = updated_status
-                for equipment in equipment_list:
+                for equipment in equipment_list:             
                     print("Equipment successfully updated!")
-                    print(f"Updated condition:  {equipment.condition}")
-                    print(f"Updated status:  {equipment.status}")
+                    print(f"Updated condition:  {updated_condition}")
+                    print(f"Updated status:  {updated_status}")
                     print(equipment.name)
                     print(equipment.equipment_id)
                     break
@@ -307,17 +335,16 @@ while True:
                     break
 
             elif choice == "4":
-                print("Returning to Main Menu")
-                break
+                 print("Returning to Main Menu")
+                 break
 
 
 
     elif choice == "6":
+        save_equipment(equipment_list, FILENAME)
+        print("Equipment saved:", len(equipment_list))
         print("Thank you for using the LEL System!, See you next time!")
         break #break stops the loop
         
               
-        
-        
-        
         
